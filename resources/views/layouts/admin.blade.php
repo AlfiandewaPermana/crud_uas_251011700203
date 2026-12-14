@@ -287,6 +287,16 @@
                 Data Aplikasi
             </a>
 
+            <!-- MENU LAPORAN -->
+            <div class="menu-label">LAPORAN</div>
+
+            <a href="{{ route('admin.laporan.pdf') }}"
+               class="sidebar-link">
+                <i class="bi bi-file-earmark-pdf-fill"></i>
+                Export PDF
+                <i class="bi bi-download ms-auto" style="font-size:14px;"></i>
+            </a>
+
             <div class="menu-label">WEBSITE</div>
 
             <a href="{{ route('home') }}"

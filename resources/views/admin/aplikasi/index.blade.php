@@ -63,6 +63,21 @@
         border-radius: 8px;
     }
 
+    .btn-export {
+        background: #fff1f2;
+        color: #dc2626;
+        border: 1px solid #fecdd3;
+        border-radius: 8px;
+        font-weight: 600;
+        transition: .2s;
+    }
+
+    .btn-export:hover {
+        background: #dc2626;
+        border-color: #dc2626;
+        color: white;
+    }
+
     .page-item.active .page-link {
         background-color: #4f46e5;
         border-color: #4f46e5;
@@ -100,6 +115,7 @@
             align-items-center gap-3 mb-4">
 
     <div>
+
         <h4 class="fw-bold mb-1">
             Data Aplikasi Mobile
         </h4>
@@ -107,15 +123,29 @@
         <p class="text-secondary mb-0">
             Kelola seluruh data aplikasi yang tersedia di MobileHub.
         </p>
+
     </div>
 
-    <a href="{{ route('admin.aplikasi.create') }}"
-       class="btn btn-primary px-3 py-2">
+    <!-- Tombol Export PDF dan Tambah Aplikasi -->
+    <div class="d-flex flex-wrap gap-2">
 
-        <i class="bi bi-plus-lg me-1"></i>
-        Tambah Aplikasi
+        <a href="{{ route('admin.laporan.pdf') }}"
+           class="btn btn-export px-3 py-2">
 
-    </a>
+            <i class="bi bi-file-earmark-pdf-fill me-1"></i>
+            Export PDF
+
+        </a>
+
+        <a href="{{ route('admin.aplikasi.create') }}"
+           class="btn btn-primary px-3 py-2">
+
+            <i class="bi bi-plus-lg me-1"></i>
+            Tambah Aplikasi
+
+        </a>
+
+    </div>
 
 </div>
 
@@ -129,6 +159,7 @@
         </div>
 
         <div>
+
             <div class="text-secondary small">
                 Total Aplikasi Terdaftar
             </div>
@@ -136,6 +167,7 @@
             <h3 class="fw-bold mb-0">
                 {{ $aplikasi->count() }}
             </h3>
+
         </div>
 
     </div>
@@ -163,7 +195,9 @@
                class="table table-hover align-middle w-100">
 
             <thead>
+
                 <tr>
+
                     <th>ID</th>
                     <th>Gambar</th>
                     <th>Nama Aplikasi</th>
@@ -172,107 +206,133 @@
                     <th>Versi</th>
                     <th>Deskripsi</th>
                     <th>Aksi</th>
+
                 </tr>
+
             </thead>
 
             <tbody>
 
                 @foreach($aplikasi as $item)
 
-                <tr>
+                    <tr>
 
-                    <td>
-                        #{{ $item->id_aplikasi }}
-                    </td>
+                        <!-- ID Aplikasi -->
+                        <td data-order="{{ $item->id_aplikasi }}">
 
-                    <td>
+                            #{{ $item->id_aplikasi }}
 
-                        @if($item->gambar)
+                        </td>
 
-                            <img src="{{ asset('storage/' . $item->gambar) }}"
-                                 alt="{{ $item->nama_aplikasi }}"
-                                 class="app-thumbnail"
-                                 loading="lazy">
+                        <!-- Gambar Aplikasi -->
+                        <td>
 
-                        @else
+                            @if($item->gambar)
 
-                            <div class="app-placeholder">
-                                <i class="bi bi-phone"></i>
+                                <img src="{{ route('aplikasi.gambar', $item->id_aplikasi, false) }}"
+                                     alt="{{ $item->nama_aplikasi }}"
+                                     class="app-thumbnail"
+                                     loading="lazy">
+
+                            @else
+
+                                <div class="app-placeholder">
+                                    <i class="bi bi-phone"></i>
+                                </div>
+
+                            @endif
+
+                        </td>
+
+                        <!-- Nama Aplikasi -->
+                        <td>
+
+                            <span class="fw-bold">
+                                {{ $item->nama_aplikasi }}
+                            </span>
+
+                        </td>
+
+                        <!-- Developer -->
+                        <td>
+
+                            {{ $item->developer }}
+
+                        </td>
+
+                        <!-- Kategori -->
+                        <td>
+
+                            <span class="category-badge">
+
+                                {{ $item->kategori }}
+
+                            </span>
+
+                        </td>
+
+                        <!-- Versi -->
+                        <td>
+
+                            <span class="version-badge">
+
+                                {{ $item->versi }}
+
+                            </span>
+
+                        </td>
+
+                        <!-- Deskripsi -->
+                        <td data-search="{{ $item->deskripsi }}">
+
+                            <div class="description-text"
+                                 title="{{ $item->deskripsi }}">
+
+                                {{ \Illuminate\Support\Str::limit($item->deskripsi, 65) }}
+
                             </div>
 
-                        @endif
+                        </td>
 
-                    </td>
+                        <!-- Aksi -->
+                        <td>
 
-                    <td>
-                        <span class="fw-bold">
-                            {{ $item->nama_aplikasi }}
-                        </span>
-                    </td>
+                            <div class="d-flex gap-2">
 
-                    <td>
-                        {{ $item->developer }}
-                    </td>
+                                <!-- Tombol Edit -->
+                                <a href="{{ route('admin.aplikasi.edit', $item->id_aplikasi) }}"
+                                   class="btn btn-outline-primary btn-sm action-button"
+                                   title="Edit aplikasi"
+                                   aria-label="Edit aplikasi">
 
-                    <td>
-                        <span class="category-badge">
-                            {{ $item->kategori }}
-                        </span>
-                    </td>
+                                    <i class="bi bi-pencil-square"></i>
 
-                    <td>
-                        <span class="version-badge">
-                            {{ $item->versi }}
-                        </span>
-                    </td>
+                                </a>
 
-                    <td>
-                        <div class="description-text"
-                             title="{{ $item->deskripsi }}">
+                                <!-- Tombol Hapus -->
+                                <form action="{{ route('admin.aplikasi.destroy', $item->id_aplikasi) }}"
+                                      method="POST"
+                                      onsubmit="return confirm('Apakah Anda yakin ingin menghapus aplikasi ini?')">
 
-                            {{ \Illuminate\Support\Str::limit($item->deskripsi, 65) }}
+                                    @csrf
+                                    @method('DELETE')
 
-                        </div>
-                    </td>
+                                    <button type="submit"
+                                            class="btn btn-outline-danger btn-sm action-button"
+                                            title="Hapus aplikasi"
+                                            aria-label="Hapus aplikasi">
 
-                    <td>
+                                        <i class="bi bi-trash3"></i>
 
-                        <div class="d-flex gap-2">
+                                    </button>
 
-                            <!-- Tombol Edit -->
-                            <a href="{{ route('admin.aplikasi.edit', $item->id_aplikasi) }}"
-                               class="btn btn-outline-primary btn-sm action-button"
-                               title="Edit aplikasi"
-                               aria-label="Edit aplikasi">
+                                </form>
 
-                                <i class="bi bi-pencil-square"></i>
+                            </div>
 
-                            </a>
+                        </td>
 
-                            <!-- Tombol Hapus -->
-                            <form action="{{ route('admin.aplikasi.destroy', $item->id_aplikasi) }}"
-                                  method="POST"
-                                  onsubmit="return confirm('Apakah Anda yakin ingin menghapus aplikasi ini?')">
-
-                                @csrf
-                                @method('DELETE')
-
-                                <button type="submit"
-                                        class="btn btn-outline-danger btn-sm action-button"
-                                        title="Hapus aplikasi"
-                                        aria-label="Hapus aplikasi">
-
-                                    <i class="bi bi-trash3"></i>
-
-                                </button>
-
-                            </form>
-
-                        </div>
-
-                    </td>
-
-                </tr>
+                    </tr>
 
                 @endforeach
 
@@ -284,6 +344,7 @@
 
 </div>
 
+<!-- Footer -->
 <div class="text-center text-secondary small mt-4">
 
     MobileHub &copy; 2026

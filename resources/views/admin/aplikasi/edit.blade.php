@@ -166,7 +166,7 @@
 
                     <img id="imagePreview"
                          @if($aplikasi->gambar)
-                             src="{{ asset('storage/' . $aplikasi->gambar) }}"
+                             src="{{ route('aplikasi.gambar', $aplikasi->id_aplikasi, false) }}"
                          @endif
                          class="image-preview {{ !$aplikasi->gambar ? 'd-none' : '' }}"
                          alt="{{ $aplikasi->nama_aplikasi }}">

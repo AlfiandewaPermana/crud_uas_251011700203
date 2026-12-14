@@ -317,7 +317,7 @@
 
                             @if($item->gambar)
 
-                                <img src="{{ asset('storage/' . $item->gambar) }}"
+                                <img src="{{ route('aplikasi.gambar', $item->id_aplikasi, false) }}"
                                      class="app-logo"
                                      alt="{{ $item->nama_aplikasi }}">
 
