@@ -3,27 +3,37 @@
 namespace App\Http\Controllers;
 
 use App\Models\Aplikasi;
-use Illuminate\Support\Facades\Storage;
 
 class GambarController extends Controller
 {
     public function show(Aplikasi $aplikasi)
     {
-        $disk = Storage::disk('public');
+        $gambar = $aplikasi->gambarBytes();
 
-        if (!$aplikasi->gambar ||
-            !$disk->exists($aplikasi->gambar)) {
-
+        if (!$gambar) {
             abort(404);
         }
 
-        return $disk->response(
-            $aplikasi->gambar,
-            null,
-            [
-                'Cache-Control' => 'no-store',
-                'X-Content-Type-Options' => 'nosniff',
-            ]
-        );
+        $info = @getimagesizefromstring($gambar);
+
+        if (!$info) {
+            abort(404);
+        }
+
+        $mime = $info['mime'];
+
+        if (!in_array($mime, [
+            'image/jpeg',
+            'image/png',
+            'image/webp',
+        ], true)) {
+            abort(404);
+        }
+
+        return response($gambar, 200, [
+            'Content-Type' => $mime,
+            'Cache-Control' => 'no-store',
+            'X-Content-Type-Options' => 'nosniff',
+        ]);
     }
 }

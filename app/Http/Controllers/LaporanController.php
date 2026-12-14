@@ -4,27 +4,23 @@ namespace App\Http\Controllers;
 
 use App\Models\Aplikasi;
 use Barryvdh\DomPDF\Facade\Pdf;
-use Illuminate\Support\Facades\Storage;
 
 class LaporanController extends Controller
 {
     public function exportPdf()
     {
-        // Mengambil seluruh data aplikasi
         $aplikasi = Aplikasi::orderBy('id_aplikasi', 'asc')->get();
 
-        $disk = Storage::disk('public');
-
-        // Menyiapkan gambar untuk laporan PDF
         foreach ($aplikasi as $item) {
 
             $item->gambar_pdf = null;
 
-            if (!$item->gambar || !$disk->exists($item->gambar)) {
+            // Membaca gambar dari database atau storage lama
+            $gambar = $item->gambarBytes();
+
+            if (!$gambar) {
                 continue;
             }
-
-            $gambar = $disk->get($item->gambar);
 
             $info = @getimagesizefromstring($gambar);
 
@@ -34,7 +30,7 @@ class LaporanController extends Controller
 
             $mime = $info['mime'];
 
-            // Konversi WEBP menjadi PNG jika GD mendukung
+            // Konversi WEBP menjadi PNG
             if ($mime === 'image/webp') {
 
                 if (!function_exists('imagecreatefromstring')) {
@@ -66,18 +62,15 @@ class LaporanController extends Controller
                 . base64_encode($gambar);
         }
 
-        // Informasi laporan
         $data = [
             'aplikasi' => $aplikasi,
             'totalAplikasi' => $aplikasi->count(),
             'tanggalCetak' => now('Asia/Jakarta')->format('d/m/Y H:i'),
         ];
 
-        // Membuat PDF dari Blade Template
         $pdf = Pdf::loadView('admin.laporan.pdf', $data)
             ->setPaper('a4', 'landscape');
 
-        // Download laporan
         return $pdf->download(
             'Laporan-Data-Aplikasi-MobileHub-'
             . now('Asia/Jakarta')->format('Y-m-d')

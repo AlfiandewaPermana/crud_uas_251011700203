@@ -4,7 +4,6 @@ namespace App\Http\Controllers;
 
 use App\Models\Aplikasi;
 use Illuminate\Http\Request;
-use Illuminate\Support\Facades\Storage;
 
 class AplikasiController extends Controller
 {
@@ -34,11 +33,16 @@ class AplikasiController extends Controller
             'gambar' => 'required|image|mimes:jpg,jpeg,png,webp|max:2048',
         ]);
 
-        // Upload gambar
-        $validated['gambar'] = $request->file('gambar')
-            ->store('aplikasi', 'public');
+        // Mengambil file gambar
+        $file = $request->file('gambar');
 
-        // Simpan ke database
+        // Menyimpan nama dan isi gambar ke database
+        $validated['gambar'] = $file->hashName('aplikasi');
+
+        $validated['gambar_data'] = base64_encode(
+            $file->getContent()
+        );
+
         Aplikasi::create($validated);
 
         return redirect()
@@ -46,7 +50,7 @@ class AplikasiController extends Controller
             ->with('success', 'Data aplikasi berhasil ditambahkan.');
     }
 
-    // Menampilkan halaman edit aplikasi
+    // Menampilkan halaman edit
     public function edit(Aplikasi $aplikasi)
     {
         return view('admin.aplikasi.edit', compact('aplikasi'));
@@ -64,41 +68,34 @@ class AplikasiController extends Controller
             'gambar' => 'nullable|image|mimes:jpg,jpeg,png,webp|max:2048',
         ]);
 
-        $gambarLama = $aplikasi->gambar;
-
-        // Jika pengguna mengupload gambar baru
+        // Jika admin mengupload gambar baru
         if ($request->hasFile('gambar')) {
-            $validated['gambar'] = $request->file('gambar')
-                ->store('aplikasi', 'public');
+
+            $file = $request->file('gambar');
+
+            $validated['gambar'] = $file->hashName('aplikasi');
+
+            $validated['gambar_data'] = base64_encode(
+                $file->getContent()
+            );
+
         } else {
+
+            // Mempertahankan gambar sebelumnya
             unset($validated['gambar']);
         }
 
-        // Update database
         $aplikasi->update($validated);
-
-        // Hapus gambar lama jika diganti
-        if ($request->hasFile('gambar') && $gambarLama) {
-            Storage::disk('public')->delete($gambarLama);
-        }
 
         return redirect()
             ->route('admin.aplikasi.index')
             ->with('success', 'Data aplikasi berhasil diperbarui.');
     }
 
-    // Menghapus data aplikasi
+    // Menghapus data beserta gambar dari database
     public function destroy(Aplikasi $aplikasi)
     {
-        $gambar = $aplikasi->gambar;
-
-        // Hapus data dari database
         $aplikasi->delete();
-
-        // Hapus file gambar
-        if ($gambar) {
-            Storage::disk('public')->delete($gambar);
-        }
 
         return redirect()
             ->route('admin.aplikasi.index')

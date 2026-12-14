@@ -4,7 +4,6 @@ namespace Database\Seeders;
 
 use App\Models\Aplikasi;
 use Illuminate\Database\Seeder;
-use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Facades\File;
 use RuntimeException;
 
@@ -121,10 +120,8 @@ class AplikasiSeeder extends Seeder
 
         }
 
-        // Membuat folder penyimpanan gambar
-        Storage::disk('public')->makeDirectory('aplikasi');
-
-        // Menyimpan data aplikasi
+        
+        // Menyimpan data aplikasi beserta gambar ke MySQL
         foreach ($data as $item) {
 
             $namaFile = $item['gambar'];
@@ -133,35 +130,22 @@ class AplikasiSeeder extends Seeder
                 'seeders/assets/aplikasi/' . $namaFile
             );
 
-            $destination = 'aplikasi/' . $namaFile;
+            $item['gambar'] = 'aplikasi/' . $namaFile;
 
-            // Menyalin gambar ke storage Laravel
-            $berhasil = Storage::disk('public')->put(
-                $destination,
+            $item['gambar_data'] = base64_encode(
                 File::get($source)
             );
 
-            if (!$berhasil) {
-                throw new RuntimeException(
-                    'Gagal menyimpan gambar: ' . $namaFile
-                );
-            }
-
-            // Menyimpan path gambar ke database
-            $item['gambar'] = $destination;
-
-            // Menambahkan atau memperbarui data
             Aplikasi::updateOrCreate(
                 [
                     'nama_aplikasi' => $item['nama_aplikasi']
                 ],
                 $item
             );
-
         }
 
         $this->command->info(
-            '10 data aplikasi MobileHub berhasil disimpan.'
+            '10 data aplikasi beserta gambar berhasil disimpan ke MySQL.'
         );
     }
 }
