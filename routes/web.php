@@ -69,3 +69,34 @@ Route::middleware('auth')
         ])->name('logout');
 
     });
+
+
+
+Route::get('/admin/cek-storage', function () {
+
+    $disk = \Illuminate\Support\Facades\Storage::disk('public');
+
+    $aplikasi = \App\Models\Aplikasi::find(11);
+
+    return response()->json([
+        'environment_path' => env('PUBLIC_STORAGE_PATH'),
+
+        'storage_root' => config('filesystems.disks.public.root'),
+
+        'config_cached' => app()->configurationIsCached(),
+
+        'volume_exists' => is_dir('/data/mobilehub'),
+
+        'volume_writable' => is_writable('/data/mobilehub'),
+
+        'total_file' => count($disk->allFiles('aplikasi')),
+
+        'gambar_birdcare' => $aplikasi?->gambar,
+
+        'gambar_exists' => $aplikasi && $aplikasi->gambar
+            ? $disk->exists($aplikasi->gambar)
+            : false,
+    ]);
+
+})->middleware('auth');
+
