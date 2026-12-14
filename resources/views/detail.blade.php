@@ -85,7 +85,7 @@
 
             <li class="breadcrumb-item">
 
-                <a href="{{ route('home') }}#katalog"
+                <a href="{{ route('katalog') }}"
                    class="text-decoration-none">
 
                     Katalog
@@ -103,7 +103,7 @@
     </nav>
 
     <!-- TOMBOL KEMBALI -->
-    <a href="{{ route('home') }}#katalog"
+    <a href="{{ route('katalog') }}"
        class="btn btn-outline-secondary mb-4">
 
         <i class="bi bi-arrow-left me-1"></i>
@@ -292,7 +292,7 @@
 
             </div>
 
-            <a href="{{ route('home') }}#katalog"
+            <a href="{{ route('katalog') }}"
                class="btn btn-soft">
 
                 Lihat Semua

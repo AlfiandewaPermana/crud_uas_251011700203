@@ -1,20 +1,19 @@
 @extends('layouts.public')
 
-@section('title', 'Katalog Aplikasi Mobile')
+@section('title', 'Beranda')
 
 @push('styles')
 <style>
     .hero {
         background: linear-gradient(120deg, #0f172a, #312e81, #4f46e5);
         border-radius: 25px;
-        padding: 60px 45px;
+        padding: 65px 45px;
         color: white;
         overflow: hidden;
-        position: relative;
     }
 
     .hero h1 {
-        font-size: clamp(32px, 4vw, 48px);
+        font-size: clamp(30px, 4vw, 48px);
         font-weight: 800;
         line-height: 1.3;
     }
@@ -27,7 +26,6 @@
         color: #c7d2fe;
         font-size: 11px;
         letter-spacing: 1px;
-        font-weight: 600;
     }
 
     .hero-phone {
@@ -50,24 +48,24 @@
 
     .phone-camera {
         width: 65px;
-        height: 16px;
+        height: 14px;
         border-radius: 20px;
         background: #0f172a;
-        margin: -12px auto 15px;
+        margin: -10px auto 15px;
     }
 
-    .phone-app-grid {
+    .phone-grid {
         display: grid;
         grid-template-columns: repeat(3, 1fr);
-        gap: 14px 10px;
+        gap: 12px;
     }
 
-    .phone-app-icon {
+    .phone-icon {
         aspect-ratio: 1;
         border-radius: 12px;
-        color: white;
         display: grid;
         place-items: center;
+        color: white;
         font-size: 23px;
     }
 
@@ -94,26 +92,37 @@
         flex-shrink: 0;
     }
 
-    .filter-box {
-        padding: 22px;
+    .feature-card {
         background: white;
         border: 1px solid #e2e8f0;
-        border-radius: 16px;
+        border-radius: 18px;
+        padding: 28px;
+        height: 100%;
+        text-align: center;
     }
 
-    .about-box {
+    .feature-icon {
+        width: 65px;
+        height: 65px;
+        border-radius: 18px;
         background: #eef2ff;
-        padding: 40px;
-        border-radius: 20px;
+        color: #4f46e5;
+        display: grid;
+        place-items: center;
+        font-size: 28px;
+        margin: 0 auto 20px;
+    }
+
+    .cta-box {
+        background: #eef2ff;
+        border-radius: 22px;
+        padding: 45px 25px;
+        text-align: center;
     }
 
     @media(max-width:767px) {
         .hero {
             padding: 35px 25px;
-        }
-
-        .about-box {
-            padding: 25px;
         }
     }
 </style>
@@ -152,16 +161,28 @@
 
                 </p>
 
-                <a href="#katalog"
-                   class="btn btn-light fw-bold px-4 py-3">
+                <div class="d-flex flex-wrap gap-3">
 
-                    Jelajahi Katalog
-                    <i class="bi bi-arrow-right ms-2"></i>
+                    <a href="{{ route('katalog') }}"
+                       class="btn btn-light fw-bold px-4 py-3">
 
-                </a>
+                        Jelajahi Katalog
+                        <i class="bi bi-arrow-right ms-2"></i>
+
+                    </a>
+
+                    <a href="{{ route('tentang') }}"
+                       class="btn btn-outline-light px-4 py-3">
+
+                        Tentang Kami
+
+                    </a>
+
+                </div>
 
             </div>
 
+            <!-- ILUSTRASI SMARTPHONE -->
             <div class="col-lg-4 d-none d-lg-block">
 
                 <div class="hero-phone">
@@ -174,7 +195,7 @@
                             MobileHub
                         </div>
 
-                        <div class="phone-app-grid">
+                        <div class="phone-grid">
 
                             @foreach([
                                 ['list-check', '#4f46e5'],
@@ -188,7 +209,7 @@
                                 ['camera', '#d97706']
                             ] as $icon)
 
-                                <div class="phone-app-icon"
+                                <div class="phone-icon"
                                      style="background:{{ $icon[1] }};">
 
                                     <i class="bi bi-{{ $icon[0] }}"></i>
@@ -199,10 +220,8 @@
 
                         </div>
 
-                        <div class="text-center mt-4">
-
-                            <div style="width:65px;height:4px;background:#94a3b8;border-radius:5px;margin:auto;"></div>
-
+                        <div class="mt-4"
+                             style="width:65px;height:4px;background:#94a3b8;border-radius:5px;margin:auto;">
                         </div>
 
                     </div>
@@ -218,187 +237,79 @@
     <!-- STATISTIK -->
     <section class="row g-3 my-4">
 
-        <div class="col-md-4">
+        @foreach([
+            ['Aplikasi Tersedia', $totalAplikasi, 'phone'],
+            ['Kategori Aplikasi', $totalKategori, 'collection'],
+            ['Developer', $totalDeveloper, 'code-slash']
+        ] as $stat)
 
-            <div class="stat-card">
+            <div class="col-md-4">
 
-                <div class="stat-icon">
-                    <i class="bi bi-phone"></i>
-                </div>
+                <div class="stat-card">
 
-                <div>
-                    <h3 class="fw-bold mb-0">
-                        {{ $totalAplikasi }}
-                    </h3>
+                    <div class="stat-icon">
 
-                    <small class="text-secondary">
-                        Aplikasi Tersedia
-                    </small>
-                </div>
+                        <i class="bi bi-{{ $stat[2] }}"></i>
 
-            </div>
+                    </div>
 
-        </div>
+                    <div>
 
-        <div class="col-md-4">
+                        <h3 class="fw-bold mb-0">
+                            {{ $stat[1] }}
+                        </h3>
 
-            <div class="stat-card">
+                        <small class="text-secondary">
+                            {{ $stat[0] }}
+                        </small>
 
-                <div class="stat-icon">
-                    <i class="bi bi-collection"></i>
-                </div>
+                    </div>
 
-                <div>
-                    <h3 class="fw-bold mb-0">
-                        {{ $totalKategori }}
-                    </h3>
-
-                    <small class="text-secondary">
-                        Kategori Aplikasi
-                    </small>
                 </div>
 
             </div>
 
-        </div>
-
-        <div class="col-md-4">
-
-            <div class="stat-card">
-
-                <div class="stat-icon">
-                    <i class="bi bi-code-slash"></i>
-                </div>
-
-                <div>
-                    <h3 class="fw-bold mb-0">
-                        {{ $totalDeveloper }}
-                    </h3>
-
-                    <small class="text-secondary">
-                        Developer
-                    </small>
-                </div>
-
-            </div>
-
-        </div>
+        @endforeach
 
     </section>
 
-    <!-- KATALOG APLIKASI -->
-    <section id="katalog" class="py-4">
+    <!-- APLIKASI TERBARU -->
+    <section class="py-4">
 
-        <div class="mb-4">
+        <div class="d-flex flex-wrap justify-content-between
+                    align-items-center gap-3 mb-4">
 
-            <div class="section-label mb-2">
-                MOBILE APPLICATION CATALOG
-            </div>
+            <div>
 
-            <h2 class="fw-bold">
-                Jelajahi Aplikasi
-            </h2>
-
-            <p class="text-secondary">
-                Temukan aplikasi yang sesuai dengan kebutuhanmu.
-            </p>
-
-        </div>
-
-        <!-- PENCARIAN DAN FILTER -->
-        <div class="filter-box mb-4">
-
-            <form action="{{ route('home') }}#katalog"
-                  method="GET">
-
-                <div class="row g-3">
-
-                    <div class="col-lg-6">
-
-                        <div class="input-group">
-
-                            <span class="input-group-text bg-white">
-                                <i class="bi bi-search"></i>
-                            </span>
-
-                            <input type="text"
-                                   name="search"
-                                   class="form-control"
-                                   value="{{ $search }}"
-                                   placeholder="Cari nama aplikasi atau developer..."
-                                   aria-label="Cari aplikasi">
-
-                        </div>
-
-                    </div>
-
-                    <div class="col-lg-3">
-
-                        <select name="kategori"
-                                class="form-select"
-                                aria-label="Filter kategori">
-
-                            <option value="">
-                                Semua Kategori
-                            </option>
-
-                            @foreach($kategoriList as $itemKategori)
-
-                                <option value="{{ $itemKategori }}"
-                                    @selected($kategori == $itemKategori)>
-
-                                    {{ $itemKategori }}
-
-                                </option>
-
-                            @endforeach
-
-                        </select>
-
-                    </div>
-
-                    <div class="col-lg-3">
-
-                        <div class="d-flex gap-2">
-
-                            <button type="submit"
-                                    class="btn btn-primary flex-grow-1">
-
-                                <i class="bi bi-search me-1"></i>
-                                Cari
-
-                            </button>
-
-                            <a href="{{ route('home') }}#katalog"
-                               class="btn btn-outline-secondary">
-
-                                Reset
-
-                            </a>
-
-                        </div>
-
-                    </div>
-
+                <div class="section-label mb-2">
+                    NEW APPLICATIONS
                 </div>
 
-            </form>
+                <h2 class="fw-bold mb-1">
+                    Aplikasi Terbaru
+                </h2>
+
+                <p class="text-secondary mb-0">
+                    Temukan aplikasi yang baru ditambahkan.
+                </p>
+
+            </div>
+
+            <a href="{{ route('katalog') }}"
+               class="btn btn-soft">
+
+                Lihat Semua Aplikasi
+                <i class="bi bi-arrow-right ms-1"></i>
+
+            </a>
 
         </div>
 
-        <div class="text-secondary small mb-3">
-
-            Menampilkan {{ $aplikasi->count() }}
-            dari {{ $aplikasi->total() }} aplikasi.
-
-        </div>
-
-        <!-- CARD APLIKASI -->
         <div class="row g-4">
 
-            @forelse($aplikasi as $item)
+            @forelse($aplikasiTerbaru as $item)
 
-                <div class="col-sm-6 col-lg-4">
+                <div class="col-md-4">
 
                     <div class="app-card">
 
@@ -408,8 +319,7 @@
 
                                 <img src="{{ asset('storage/' . $item->gambar) }}"
                                      class="app-logo"
-                                     alt="{{ $item->nama_aplikasi }}"
-                                     loading="lazy">
+                                     alt="{{ $item->nama_aplikasi }}">
 
                             @else
 
@@ -419,7 +329,7 @@
 
                             @endif
 
-                            <div class="overflow-hidden">
+                            <div>
 
                                 <h5 class="fw-bold mb-1">
                                     {{ $item->nama_aplikasi }}
@@ -434,7 +344,7 @@
                         </div>
 
                         <div class="d-flex justify-content-between
-                                    align-items-center gap-2 mb-3">
+                                    align-items-center mb-3">
 
                             <span class="category-badge">
                                 {{ $item->kategori }}
@@ -453,10 +363,9 @@
                         </p>
 
                         <a href="{{ route('aplikasi.show', $item->id_aplikasi) }}"
-                           class="btn btn-soft w-100 mt-2">
+                           class="btn btn-soft w-100">
 
                             Lihat Detail
-
                             <i class="bi bi-arrow-right ms-1"></i>
 
                         </a>
@@ -469,24 +378,13 @@
 
                 <div class="col-12">
 
-                    <div class="text-center bg-white rounded-4 border py-5">
+                    <div class="text-center border bg-white rounded-4 py-5">
 
-                        <i class="bi bi-search display-5 text-secondary"></i>
+                        <i class="bi bi-inbox display-5 text-secondary"></i>
 
-                        <h5 class="fw-bold mt-3">
-                            Aplikasi tidak ditemukan
-                        </h5>
-
-                        <p class="text-secondary">
-                            Coba kata kunci atau kategori yang berbeda.
+                        <p class="text-secondary mt-3 mb-0">
+                            Belum ada aplikasi tersedia.
                         </p>
-
-                        <a href="{{ route('home') }}#katalog"
-                           class="btn btn-primary">
-
-                            Lihat Semua Aplikasi
-
-                        </a>
 
                     </div>
 
@@ -496,60 +394,96 @@
 
         </div>
 
-        <!-- PAGINATION -->
-        <div class="mt-4">
+    </section>
 
-            {{ $aplikasi->fragment('katalog')->links('pagination::bootstrap-5') }}
+    <!-- KEUNGGULAN MOBILEHUB -->
+    <section class="py-5">
+
+        <div class="text-center mb-4">
+
+            <div class="section-label mb-2">
+                WHY MOBILEHUB
+            </div>
+
+            <h2 class="fw-bold">
+                Mengapa MobileHub?
+            </h2>
+
+            <p class="text-secondary">
+                Temukan informasi aplikasi dengan lebih mudah.
+            </p>
+
+        </div>
+
+        <div class="row g-4">
+
+            @foreach([
+                [
+                    'search',
+                    'Pencarian Mudah',
+                    'Temukan aplikasi berdasarkan nama, developer, dan kategori dengan praktis.'
+                ],
+                [
+                    'collection',
+                    'Beragam Kategori',
+                    'Jelajahi berbagai kategori aplikasi sesuai kebutuhan dan aktivitas sehari-hari.'
+                ],
+                [
+                    'phone',
+                    'Akses Responsif',
+                    'Nikmati tampilan website yang nyaman melalui komputer, tablet, maupun smartphone.'
+                ]
+            ] as $feature)
+
+                <div class="col-md-4">
+
+                    <div class="feature-card">
+
+                        <div class="feature-icon">
+
+                            <i class="bi bi-{{ $feature[0] }}"></i>
+
+                        </div>
+
+                        <h5 class="fw-bold mb-3">
+                            {{ $feature[1] }}
+                        </h5>
+
+                        <p class="text-secondary small mb-0">
+                            {{ $feature[2] }}
+                        </p>
+
+                    </div>
+
+                </div>
+
+            @endforeach
 
         </div>
 
     </section>
 
-    <!-- TENTANG MOBILEHUB -->
-    <section id="tentang" class="py-4">
+    <!-- CALL TO ACTION -->
+    <section class="cta-box mb-4">
 
-        <div class="about-box">
+        <i class="bi bi-grid-3x3-gap-fill"
+           style="font-size:38px;color:#4f46e5;"></i>
 
-            <div class="row align-items-center g-4">
+        <h2 class="fw-bold mt-3">
+            Siap Menjelajahi Aplikasi?
+        </h2>
 
-                <div class="col-md-8">
+        <p class="text-secondary mb-4">
+            Temukan berbagai aplikasi menarik dalam katalog MobileHub.
+        </p>
 
-                    <div class="section-label mb-2">
-                        ABOUT MOBILEHUB
-                    </div>
+        <a href="{{ route('katalog') }}"
+           class="btn btn-primary px-4 py-3">
 
-                    <h2 class="fw-bold mb-3">
-                        Tentang MobileHub
-                    </h2>
+            Jelajahi Sekarang
+            <i class="bi bi-arrow-right ms-2"></i>
 
-                    <p class="text-secondary">
-                        MobileHub merupakan sistem informasi katalog
-                        aplikasi mobile berbasis Laravel yang dirancang
-                        untuk menyajikan informasi aplikasi secara
-                        terstruktur, informatif, dan mudah diakses.
-                    </p>
-
-                    <p class="text-secondary mb-0">
-                        Website ini dikembangkan sebagai project
-                        Ujian Akhir Semester mata kuliah Rekayasa Web
-                        Program Studi Sistem Informasi,
-                        Universitas Pamulang.
-                        Seluruh aplikasi dalam katalog merupakan
-                        data demonstrasi.
-                    </p>
-
-                </div>
-
-                <div class="col-md-4 text-center">
-
-                    <i class="bi bi-phone"
-                       style="font-size:100px;color:#4f46e5;"></i>
-
-                </div>
-
-            </div>
-
-        </div>
+        </a>
 
     </section>
 

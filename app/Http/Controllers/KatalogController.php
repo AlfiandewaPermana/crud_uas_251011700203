@@ -7,41 +7,9 @@ use Illuminate\Http\Request;
 
 class KatalogController extends Controller
 {
-    // Halaman utama katalog
-    public function index(Request $request)
+    // Halaman Beranda
+    public function index()
     {
-        $search = trim($request->string('search')->toString());
-        $kategori = $request->string('kategori')->toString();
-
-        $query = Aplikasi::query();
-
-        // Pencarian aplikasi
-        if ($search !== '') {
-            $query->where(function ($q) use ($search) {
-                $q->where('nama_aplikasi', 'like', '%' . $search . '%')
-                  ->orWhere('developer', 'like', '%' . $search . '%')
-                  ->orWhere('deskripsi', 'like', '%' . $search . '%');
-            });
-        }
-
-        // Filter kategori
-        if ($kategori !== '') {
-            $query->where('kategori', $kategori);
-        }
-
-        // Daftar aplikasi
-        $aplikasi = $query
-            ->orderBy('nama_aplikasi', 'asc')
-            ->paginate(9)
-            ->withQueryString();
-
-        // Daftar kategori untuk filter
-        $kategoriList = Aplikasi::select('kategori')
-            ->distinct()
-            ->orderBy('kategori')
-            ->pluck('kategori');
-
-        // Statistik website
         $totalAplikasi = Aplikasi::count();
 
         $totalKategori = Aplikasi::distinct()
@@ -50,18 +18,66 @@ class KatalogController extends Controller
         $totalDeveloper = Aplikasi::distinct()
             ->count('developer');
 
+        $aplikasiTerbaru = Aplikasi::orderBy('id_aplikasi', 'desc')
+            ->limit(3)
+            ->get();
+
         return view('home', compact(
-            'aplikasi',
-            'kategoriList',
             'totalAplikasi',
             'totalKategori',
             'totalDeveloper',
+            'aplikasiTerbaru'
+        ));
+    }
+
+    // Halaman Katalog
+    public function katalog(Request $request)
+    {
+        $search = trim($request->string('search')->toString());
+        $kategori = $request->string('kategori')->toString();
+
+        $query = Aplikasi::query();
+
+        if ($search !== '') {
+
+            $query->where(function ($q) use ($search) {
+
+                $q->where('nama_aplikasi', 'like', '%' . $search . '%')
+                  ->orWhere('developer', 'like', '%' . $search . '%')
+                  ->orWhere('deskripsi', 'like', '%' . $search . '%');
+
+            });
+        }
+
+        if ($kategori !== '') {
+            $query->where('kategori', $kategori);
+        }
+
+        $aplikasi = $query
+            ->orderBy('nama_aplikasi', 'asc')
+            ->paginate(9)
+            ->withQueryString();
+
+        $kategoriList = Aplikasi::select('kategori')
+            ->distinct()
+            ->orderBy('kategori')
+            ->pluck('kategori');
+
+        return view('katalog', compact(
+            'aplikasi',
+            'kategoriList',
             'search',
             'kategori'
         ));
     }
 
-    // Halaman detail aplikasi
+    // Halaman Tentang
+    public function tentang()
+    {
+        return view('tentang');
+    }
+
+    // Halaman Detail Aplikasi
     public function show(Aplikasi $aplikasi)
     {
         $aplikasiLain = Aplikasi::where(

@@ -7,22 +7,36 @@ use App\Http\Controllers\AplikasiController;
 use App\Http\Controllers\KatalogController;
 
 // WEBSITE PUBLIK
-Route::get('/', [KatalogController::class, 'index'])
-    ->name('home');
+
+Route::get('/', [
+    KatalogController::class, 'index'
+])->name('home');
+
+Route::get('/katalog', [
+    KatalogController::class, 'katalog'
+])->name('katalog');
+
+Route::get('/tentang', [
+    KatalogController::class, 'tentang'
+])->name('tentang');
 
 Route::get('/aplikasi/{aplikasi}', [
     KatalogController::class, 'show'
 ])->name('aplikasi.show');
 
 // LOGIN
-Route::get('/login', [AuthController::class, 'showLogin'])
-    ->name('login');
 
-Route::post('/login', [AuthController::class, 'login'])
-    ->middleware('throttle:5,1')
-    ->name('login.process');
+Route::get('/login', [
+    AuthController::class, 'showLogin'
+])->name('login');
+
+Route::post('/login', [
+    AuthController::class, 'login'
+])->middleware('throttle:5,1')
+  ->name('login.process');
 
 // ADMIN PANEL
+
 Route::middleware('auth')
     ->prefix('admin')
     ->name('admin.')
