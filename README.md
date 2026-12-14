@@ -1,59 +1,195 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+# MobileHub
 
-## About Laravel
+## Sistem Informasi Katalog Aplikasi Mobile Berbasis Laravel
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+MobileHub merupakan aplikasi berbasis web untuk menampilkan
+dan mengelola katalog aplikasi mobile. Project ini dikembangkan
+untuk memenuhi Ujian Akhir Semester (UAS) mata kuliah Rekayasa Web.
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+## Identitas Mahasiswa
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+| Keterangan | Informasi |
+|---|---|
+| Nama | Alfian Dewa Permana |
+| NIM | 251011700203 |
+| Kelas | CS03SIFE002 |
+| Program Studi | Sistem Informasi |
+| Fakultas | Ilmu Komputer |
+| Universitas | Universitas Pamulang |
+| Mata Kuliah | Rekayasa Web |
+| Dosen | Afif Efendi, S.Kom., M.Kom. |
+| Tahun Akademik | 2026/2027 |
 
-## Learning Laravel
+## Link Project
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework. You can also check out [Laravel Learn](https://laravel.com/learn), where you will be guided through building a modern Laravel application.
+- Website: https://crud-uas-251011700203.wasmer.app/
+- GitHub: https://github.com/AlfiandewaPermana/crud_uas_251011700203
 
-If you don't feel like reading, [Laracasts](https://laracasts.com) can help. Laracasts contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+## Fitur Frontend
 
-## Laravel Sponsors
+- Halaman Beranda
+- Halaman Katalog Aplikasi
+- Halaman Detail Aplikasi
+- Halaman Tentang
+- Pencarian aplikasi
+- Filter kategori
+- Pagination
+- Responsive design
 
-We would like to extend our thanks to the following sponsors for funding Laravel development. If you are interested in becoming a sponsor, please visit the [Laravel Partners program](https://partners.laravel.com).
+## Fitur Backend
 
-### Premium Partners
+- Login administrator menggunakan username dan password
+- Middleware autentikasi
+- Dashboard statistik
+- Create, Read, Update, Delete (CRUD)
+- Upload dan preview gambar
+- Validasi input
+- DataTables
+- Export laporan PDF
+- Logout
 
-- **[Vehikl](https://vehikl.com)**
-- **[Tighten Co.](https://tighten.co)**
-- **[Kirschbaum Development Group](https://kirschbaumdevelopment.com)**
-- **[64 Robots](https://64robots.com)**
-- **[Curotec](https://www.curotec.com/services/technologies/laravel)**
-- **[DevSquad](https://devsquad.com/hire-laravel-developers)**
-- **[Redberry](https://redberry.international/laravel-development)**
-- **[Active Logic](https://activelogic.com)**
+## Teknologi yang Digunakan
 
-## Contributing
+- Laravel 12
+- PHP
+- MySQL
+- HTML dan CSS
+- Bootstrap 5.3.3
+- Bootstrap Icons
+- JavaScript dan jQuery
+- DataTables
+- Blade Template
+- Dompdf
+- GitHub
+- Wasmer
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+## Struktur Data Aplikasi
 
-## Code of Conduct
+| Kolom | Keterangan |
+|---|---|
+| id_aplikasi | ID aplikasi |
+| gambar | Gambar atau logo aplikasi |
+| nama_aplikasi | Nama aplikasi |
+| developer | Pengembang aplikasi |
+| versi | Versi aplikasi |
+| deskripsi | Deskripsi aplikasi |
+| kategori | Kategori aplikasi |
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+## Persyaratan Instalasi
 
-## Security Vulnerabilities
+- PHP 8.3 atau versi kompatibel
+- Composer
+- MySQL
+- Laragon atau XAMPP
+- Git
+- Ekstensi PHP sesuai kebutuhan Laravel dan Dompdf
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+## Cara Instalasi Lokal
 
-## License
+### 1. Clone repository
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+```bash
+git clone https://github.com/AlfiandewaPermana/crud_uas_251011700203.git
+cd crud_uas_251011700203
+```
+
+### 2. Install dependency
+
+```bash
+composer install
+```
+
+### 3. Buat file environment
+
+Untuk Windows PowerShell:
+
+```powershell
+Copy-Item .env.example .env
+```
+
+### 4. Buat database MySQL
+
+Buat database melalui HeidiSQL atau phpMyAdmin dengan nama:
+
+```text
+db_uas_251011700203
+```
+
+### 5. Konfigurasi environment
+
+Sesuaikan koneksi database pada file .env.
+
+```dotenv
+DB_CONNECTION=mysql
+DB_HOST=127.0.0.1
+DB_PORT=3306
+DB_DATABASE=db_uas_251011700203
+DB_USERNAME=root
+DB_PASSWORD=
+ADMIN_PASSWORD=
+```
+
+Isi ADMIN_PASSWORD dengan password administrator lokal
+yang diinginkan sebelum menjalankan seeder.
+
+### 6. Generate application key
+
+```bash
+php artisan key:generate
+```
+
+### 7. Migration dan seeder
+
+```bash
+php artisan migrate --seed
+```
+
+Perintah ini membuat tabel database, akun administrator,
+dan data contoh aplikasi.
+
+### 8. Storage
+
+```bash
+php artisan storage:link
+```
+
+Apabila symbolic link sudah tersedia, langkah ini dapat dilewati.
+
+### 9. Jalankan aplikasi
+
+```bash
+php artisan serve
+```
+
+Buka browser:
+
+http://127.0.0.1:8000
+
+## Login Administrator Lokal
+
+- URL: http://127.0.0.1:8000/login
+- Username: admin
+- Email: admin@example.test
+- Password: sesuai ADMIN_PASSWORD saat seeder dijalankan
+
+Kredensial akun administrator online disampaikan secara
+terpisah melalui dokumen pengumpulan UAS.
+
+## Deployment
+
+MobileHub telah dideploy menggunakan Wasmer dengan database
+MySQL dan persistent volume untuk penyimpanan gambar aplikasi.
+
+## Catatan
+
+Data aplikasi yang digunakan merupakan data demonstrasi
+untuk kebutuhan akademik dan pengujian sistem.
+
+## Pengembang
+
+Alfian Dewa Permana
+251011700203 - CS03SIFE002
+
+Universitas Pamulang
+2026
