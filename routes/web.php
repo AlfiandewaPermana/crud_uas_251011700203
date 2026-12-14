@@ -4,13 +4,17 @@ use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\AplikasiController;
+use App\Http\Controllers\KatalogController;
 
-// Halaman publik
-Route::get('/', function () {
-    return view('welcome');
-})->name('home');
+// WEBSITE PUBLIK
+Route::get('/', [KatalogController::class, 'index'])
+    ->name('home');
 
-// Login
+Route::get('/aplikasi/{aplikasi}', [
+    KatalogController::class, 'show'
+])->name('aplikasi.show');
+
+// LOGIN
 Route::get('/login', [AuthController::class, 'showLogin'])
     ->name('login');
 
@@ -18,21 +22,20 @@ Route::post('/login', [AuthController::class, 'login'])
     ->middleware('throttle:5,1')
     ->name('login.process');
 
-// Halaman administrator
-Route::middleware('auth')->prefix('admin')->name('admin.')
+// ADMIN PANEL
+Route::middleware('auth')
+    ->prefix('admin')
+    ->name('admin.')
     ->group(function () {
 
-        // Dashboard
         Route::get('/dashboard', [
             DashboardController::class, 'index'
         ])->name('dashboard');
 
-        // CRUD Data Aplikasi Mobile
         Route::resource('aplikasi', AplikasiController::class)
             ->parameters(['aplikasi' => 'aplikasi'])
             ->except(['show']);
 
-        // Logout
         Route::post('/logout', [
             AuthController::class, 'logout'
         ])->name('logout');
